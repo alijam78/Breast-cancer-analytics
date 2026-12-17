@@ -1,0 +1,649 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Analytics | Breast Cancer Analytics</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+
+    <style>
+        .analytics-page {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 25px;
+        }
+
+        .analytics-header {
+            margin-bottom: 30px;
+        }
+
+        .analytics-header h1 {
+            margin-bottom: 8px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+            border: 1px solid #eeeeee;
+        }
+
+        .stat-card h3 {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h2 {
+            font-size: 30px;
+            margin: 0;
+        }
+
+        .benign-color {
+            color: #16a36a;
+        }
+
+        .malignant-color {
+            color: #dc3545;
+        }
+
+        .analytics-chart {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        .analytics-chart h2 {
+            margin-bottom: 20px;
+        }
+
+        .bar-track {
+            width: 100%;
+            height: 18px;
+            display: flex;
+            overflow: hidden;
+            border-radius: 20px;
+            background: #eeeeee;
+        }
+
+        .benign-bar {
+            background: #16a36a;
+            height: 100%;
+        }
+
+        .malignant-bar {
+            background: #dc3545;
+            height: 100%;
+        }
+
+        .chart-legend {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 18px;
+            font-size: 14px;
+        }
+
+        .history-section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        .history-section h2 {
+            margin-bottom: 20px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        .history-table th,
+        .history-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .history-table th {
+            background: #f7f8fa;
+            color: #555;
+            font-size: 13px;
+        }
+
+        .history-table td {
+            font-size: 14px;
+        }
+
+        .history-benign,
+        .history-malignant {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .history-benign {
+            background: #e5f7ed;
+            color: #16834e;
+        }
+
+        .history-malignant {
+            background: #fde8e8;
+            color: #c62828;
+        }
+
+        .view-record-btn {
+            background: #173b67;
+            color: white;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .view-record-btn:hover {
+            background: #24568f;
+        }
+
+        .history-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+            align-items: center;
+        }
+
+        .empty-history {
+            text-align: center;
+            padding: 35px;
+            color: #777;
+        }
+
+        /* Patient details overlay */
+
+        .record-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0,0,0,0.65);
+            padding: 20px;
+            overflow-y: auto;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .record-modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 750px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 14px;
+            padding: 28px;
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .modal-close {
+            border: none;
+            background: #f1f1f1;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .detail-section {
+            margin-bottom: 25px;
+        }
+
+        .detail-section h3 {
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eeeeee;
+            margin-bottom: 15px;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .detail-item {
+            background: #f7f8fa;
+            padding: 13px;
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .detail-item small {
+            display: block;
+            color: #777;
+            margin-bottom: 6px;
+        }
+
+        .detail-item strong {
+            color: #222;
+            font-size: 14px;
+        }
+
+        @media(max-width: 700px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .analytics-page {
+                padding: 15px;
+                margin: 20px auto;
+            }
+
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                padding: 18px;
+            }
+        }
+        .admin-btn {
+    display: inline-block;
+    padding: 12px 20px;
+    background: #1f2937;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.admin-btn:hover {
+    background: #374151;
+}
+    </style>
+</head>
+
+<body>
+
+<div class="analytics-page">
+
+    <div class="analytics-header">
+        <h1>Patient Analytics</h1>
+        <p>Monitor patient records and prediction statistics.</p>
+    </div>
+
+    <!-- Statistics -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <h3>Total Patient Records</h3>
+            <h2>{{ total }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Benign Predictions</h3>
+            <h2 class="benign-color">{{ benign }}</h2>
+            <p>{{ benign_percentage }}% of records</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Malignant Predictions</h3>
+            <h2 class="malignant-color">{{ malignant }}</h2>
+            <p>{{ malignant_percentage }}% of records</p>
+        </div>
+
+    </div>
+
+    <!-- Analytics chart -->
+
+    <div class="analytics-chart">
+
+        <h2>Prediction Distribution</h2>
+
+        <div class="bar-track">
+            <div class="benign-bar"
+                 style="width: {{ benign_percentage }}%;">
+            </div>
+
+            <div class="malignant-bar"
+                 style="width: {{ malignant_percentage }}%;">
+            </div>
+        </div>
+
+        <div class="chart-legend">
+            <span class="benign-color">
+                ● Benign: {{ benign_percentage }}%
+            </span>
+
+            <span class="malignant-color">
+                ● Malignant: {{ malignant_percentage }}%
+            </span>
+        </div>
+
+    </div>
+
+    <!-- Patient history -->
+
+    <div class="history-section">
+
+        <h2>Patient Records</h2>
+
+        <div class="table-wrapper">
+
+            <table class="history-table">
+
+                <thead>
+                    <tr>
+                        <th>S/N</th>
+                        <th>Patient Name</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Prediction</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in history %}
+
+                    <tr>
+
+                        <td>{{ forloop.counter }}</td>
+
+                        <td>{{ item.patient_name }}</td>
+
+                        <td>{{ item.age }}</td>
+
+                        <td>{{ item.gender }}</td>
+
+                        <td>
+                            {% if item.result == 'Benign' %}
+                                <span class="history-benign">Benign</span>
+                            {% else %}
+                                <span class="history-malignant">Malignant</span>
+                            {% endif %}
+                        </td>
+
+                        <td>{{ item.created_at|date:"d M Y, h:i A" }}</td>
+
+                        <td>
+                            <button
+                                type="button"
+                                class="view-record-btn"
+                                data-name="{{ item.patient_name }}"
+                                data-age="{{ item.age }}"
+                                data-gender="{{ item.gender }}"
+                                data-result="{{ item.result }}"
+                                data-date="{{ item.created_at|date:'d M Y, h:i A' }}"
+                                data-radius="{{ item.radius }}"
+                                data-texture="{{ item.texture }}"
+                                data-perimeter="{{ item.perimeter }}"
+                                data-area="{{ item.area }}"
+                                data-smoothness="{{ item.smoothness }}"
+                                data-compactness="{{ item.compactness }}"
+                                data-concavity="{{ item.concavity }}"
+                                data-concave-points="{{ item.concave_points }}"
+                                data-symmetry="{{ item.symmetry }}"
+                                data-fractal="{{ item.fractal_dimension }}">
+                                View Details
+                            </button>
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="7" class="empty-history">
+                            No patient records available yet.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="history-actions">
+
+            <a href="{% url 'predict' %}" class="try-again-btn">
+                Add New Patient
+            </a>
+
+            {% if total > 0 %}
+            <form method="POST" action="{% url 'clear_history' %}"
+                  onsubmit="return confirm('This will permanently delete ALL patient records. Are you sure?');">
+
+                {% csrf_token %}
+
+                <button type="submit" class="clear-history-btn">
+                    Clear All Records
+                </button>
+
+            </form>
+            {% endif %}
+
+            <a href="{% url 'home' %}">Back to Homepage</a>
+            <a href="{% url 'admin_dashboard' %}" class="admin-btn">
+                Admin Dashboard
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Patient details overlay -->
+
+<div class="record-modal" id="recordModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Patient Record Details</h2>
+
+            <button type="button" class="modal-close"
+                    id="closeModal">&times;</button>
+        </div>
+
+        <div class="detail-section">
+
+            <h3>Patient Information</h3>
+
+            <div class="detail-grid">
+
+                <div class="detail-item">
+                    <small>Patient Name</small>
+                    <strong id="detailName"></strong>
+                </div>
+
+                <div class="detail-item">
+                    <small>Age</small>
+                    <strong id="detailAge"></strong>
+                </div>
+
+                <div class="detail-item">
+                    <small>Gender</small>
+                    <strong id="detailGender"></strong>
+                </div>
+
+                <div class="detail-item">
+                    <small>Assessment Date</small>
+                    <strong id="detailDate"></strong>
+                </div>
+
+                <div class="detail-item">
+                    <small>Prediction Result</small>
+                    <strong id="detailResult"></strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="detail-section">
+
+            <h3>Tumour Measurements</h3>
+
+            <div class="detail-grid">
+
+                <div class="detail-item">
+                    <small>Mean Radius</small>
+                    <strong id="detailRadius"></strong>
+                </div>
+
+                <div class="detail-item">
+                    <small>Mean Texture</small>
+                    <strong id="detailTexture"></strong>
+                </div>
+
+                <div class="detail-item">
+                    <small>Mean Perimeter</small>
+                    <strong id="detailPerimeter"></strong>
+                </div>
+
+                <div class="detail-item">
+                    <small>Mean Area</small>
+                    <strong id="detailArea"></strong>
+                </div>
+
+                <div class="detail-item">
+                    <small>Mean Smoothness</small>
+                    <strong id="detailSmoothness"></strong>
+                </div>
+
+                <div class="detail-item">
+                    <small>Mean Compactness</small>
+                    <strong id="detailCompactness"></strong>
+                </div>
+
+                <div class="detail-item">
+                    <small>Mean Concavity</small>
+                    <strong id="detailConcavity"></strong>
+                </div>
+
+                <div class="detail-item">
+                    <small>Mean Concave Points</small>
+                    <strong id="detailConcavePoints"></strong>
+                </div>
+
+                <div class="detail-item">
+                    <small>Mean Symmetry</small>
+                    <strong id="detailSymmetry"></strong>
+                </div>
+
+                <div class="detail-item">
+                    <small>Mean Fractal Dimension</small>
+                    <strong id="detailFractal"></strong>
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<script>
+    const modal = document.getElementById('recordModal');
+    const closeModal = document.getElementById('closeModal');
+
+    const detailFields = {
+        'detailName': 'name',
+        'detailAge': 'age',
+        'detailGender': 'gender',
+        'detailDate': 'date',
+        'detailResult': 'result',
+        'detailRadius': 'radius',
+        'detailTexture': 'texture',
+        'detailPerimeter': 'perimeter',
+        'detailArea': 'area',
+        'detailSmoothness': 'smoothness',
+        'detailCompactness': 'compactness',
+        'detailConcavity': 'concavity',
+        'detailConcavePoints': 'concavePoints',
+        'detailSymmetry': 'symmetry',
+        'detailFractal': 'fractal'
+    };
+
+    document.querySelectorAll('.view-record-btn').forEach(button => {
+
+        button.addEventListener('click', function() {
+
+            for (const [elementId, dataName] of Object.entries(detailFields)) {
+                document.getElementById(elementId).textContent =
+                    this.dataset[dataName];
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+    });
+
+    function closeRecordModal() {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    closeModal.addEventListener('click', closeRecordModal);
+
+    modal.addEventListener('click', function(event) {
+        if (event.target === modal) {
+            closeRecordModal();
+        }
+    });
+
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            closeRecordModal();
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Projects | BreastCare Analytics</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #263238;
+        }
+
+        .header {
+            background: #172b4d;
+            color: white;
+            padding: 22px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 22px;
+        }
+
+        .header a {
+            color: white;
+            text-decoration: none;
+            background: #16834a;
+            padding: 11px 18px;
+            border-radius: 6px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 15px;
+        }
+
+        .page-heading h2 {
+            font-size: 25px;
+        }
+
+        .add-btn {
+            background: #16834a;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+
+        .project-table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+
+        .project-table th,
+        .project-table td {
+            padding: 17px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .project-table th {
+            background: #edf2f7;
+            color: #334155;
+        }
+
+        .status {
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            background: #e8f5e9;
+            color: #16834a;
+        }
+
+        .actions a {
+            text-decoration: none;
+            margin-right: 10px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .edit {
+            color: #2563eb;
+        }
+
+        .delete {
+            color: #dc2626;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            background: white;
+            color: #64748b;
+        }
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 12px;
+            background: #dcfce7;
+            color: #166534;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+
+        @media(max-width: 700px) {
+            .header {
+                padding: 20px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .project-table {
+                font-size: 12px;
+            }
+
+            .project-table th,
+            .project-table td {
+                padding: 10px;
+            }
+
+            .page-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>BreastCare Analytics</h1>
+        <a href="{% url 'admin_dashboard' %}">Back to Dashboard</a>
+    </header>
+
+    <main class="container">
+
+        <div class="page-heading">
+            <h2>Manage Projects</h2>
+
+            <a href="{% url 'add_project' %}" class="add-btn">
+                + Add New Project
+            </a>
+        </div>
+
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% if projects %}
+
+            <table class="project-table">
+                <thead>
+                    <tr>
+                        <th>Project Name</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>Date Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for project in projects %}
+                        <tr>
+                            <td>{{ project.name }}</td>
+                            <td>{{ project.description|truncatewords:12 }}</td>
+                            <td>
+                                <span class="status">
+                                    {{ project.status }}
+                                </span>
+                            </td>
+                            <td>{{ project.created_at|date:"M d, Y" }}</td>
+                            <td class="actions">
+                                <a href="{% url 'edit_project' project.id %}" class="edit">
+                                    Edit
+                                </a>
+
+                                <a href="{% url 'delete_project' project.id %}" class="delete">
+                                    Delete
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        {% else %}
+
+            <div class="empty">
+                <h3>No Projects Found</h3>
+                <p>Click Add New Project to create your first project.</p>
+            </div>
+
+        {% endif %}
+
+    </main>
+
+</body>
+</html>

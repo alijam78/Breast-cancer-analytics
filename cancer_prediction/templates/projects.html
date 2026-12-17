@@ -1,0 +1,352 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Projects | BreastCare Analytics</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f6fa;
+            color: #263445;
+            font-family: Arial, sans-serif;
+        }
+
+        .projects-container {
+            max-width: 1200px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .projects-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .projects-header h1 {
+            color: #173b67;
+            margin-bottom: 8px;
+        }
+
+        .projects-header p {
+            color: #718096;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: white;
+            background: #173b67;
+            padding: 12px 18px;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .project-form-card {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+            margin-bottom: 35px;
+        }
+
+        .project-form-card h2 {
+            color: #173b67;
+            margin-top: 0;
+            margin-bottom: 22px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d9e0e9;
+            border-radius: 7px;
+            font-size: 14px;
+            font-family: inherit;
+            background: white;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .submit-btn {
+            margin-top: 22px;
+            padding: 13px 22px;
+            background: #173b67;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #24568f;
+        }
+
+        .error-message {
+            background: #fde8e8;
+            color: #c62828;
+            padding: 13px;
+            border-radius: 7px;
+            margin-bottom: 18px;
+        }
+
+        .projects-section h2 {
+            color: #173b67;
+            margin-bottom: 20px;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .project-card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid #e9edf3;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+        }
+
+        .project-card h3 {
+            color: #173b67;
+            margin-top: 0;
+            margin-bottom: 12px;
+        }
+
+        .project-card p {
+            color: #718096;
+            line-height: 1.7;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .project-status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .status-planning {
+            background: #e9efff;
+            color: #3156a5;
+        }
+
+        .status-progress {
+            background: #fff3d8;
+            color: #a56a00;
+        }
+
+        .status-completed {
+            background: #e3f7eb;
+            color: #16834e;
+        }
+
+        .status-hold {
+            background: #fde8e8;
+            color: #c62828;
+        }
+
+        .project-date {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #eeeeee;
+            font-size: 12px;
+            color: #999;
+        }
+
+        .empty-projects {
+            background: white;
+            padding: 45px 20px;
+            border-radius: 12px;
+            text-align: center;
+            color: #718096;
+        }
+
+        @media(max-width: 850px) {
+            .project-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            .project-grid,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .projects-container {
+                padding: 15px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="projects-container">
+
+    <!-- Header -->
+
+    <div class="projects-header">
+
+        <div>
+            <h1>Project Management</h1>
+            <p>Create, organize and monitor your projects.</p>
+        </div>
+
+        <a href="{% url 'home' %}" class="back-link">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+
+    <!-- Add Project Form -->
+
+    <div class="project-form-card">
+
+        <h2>Add New Project</h2>
+
+        {% if error %}
+            <div class="error-message">
+                {{ error }}
+            </div>
+        {% endif %}
+
+    </div>
+
+
+    <!-- Saved Projects -->
+
+    <section class="projects-section">
+
+        <h2>Saved Projects ({{ projects|length }})</h2>
+
+        {% if projects %}
+
+            <div class="project-grid">
+
+                {% for project in projects %}
+
+                    <div class="project-card">
+
+                        <h3>{{ project.name }}</h3>
+
+                        <p>{{ project.description }}</p>
+
+                        {% if project.status == 'Planning' %}
+
+                            <span class="project-status status-planning">
+                                Planning
+                            </span>
+
+                        {% elif project.status == 'In Progress' %}
+
+                            <span class="project-status status-progress">
+                                In Progress
+                            </span>
+
+                        {% elif project.status == 'Completed' %}
+
+                            <span class="project-status status-completed">
+                                Completed
+                            </span>
+
+                        {% else %}
+
+                            <span class="project-status status-hold">
+                                On Hold
+                            </span>
+
+                        {% endif %}
+
+                        <div class="project-date">
+                            Created: {{ project.created_at|date:"d M Y" }}
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-projects">
+
+                <h3>No Projects Yet</h3>
+
+                <p>
+                    You haven't added any projects.
+                    Use the form above to create your first project.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+</body>
+</html>

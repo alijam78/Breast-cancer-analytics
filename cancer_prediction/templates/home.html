@@ -1,0 +1,807 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BreastCare Analytics | Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f5f7fb;
+            color: #263445;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px 6%;
+            background: #ffffff;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #173b67;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #475569;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: #2563eb;
+        }
+
+        .hero {
+            padding: 85px 6%;
+            background: linear-gradient(120deg, #102f54, #2563a5);
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            line-height: 1.25;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #e0eaf5;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #ffffff;
+            color: #173b67;
+            padding: 14px 25px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #e5edfa;
+            transform: translateY(-2px);
+        }
+
+        /* Analytics dashboard */
+
+        .dashboard {
+            max-width: 1200px;
+            margin: 55px auto;
+            padding: 0 25px;
+        }
+
+        .dashboard-heading {
+            margin-bottom: 25px;
+        }
+
+        .dashboard-heading h2 {
+            font-size: 27px;
+            margin-bottom: 8px;
+            color: #173b67;
+        }
+
+        .dashboard-heading p {
+            color: #718096;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+            border: 1px solid #e9edf3;
+        }
+
+        .stat-card h3 {
+            font-size: 14px;
+            color: #718096;
+            margin-bottom: 15px;
+        }
+
+        .stat-card h2 {
+            font-size: 34px;
+            margin: 0 0 10px;
+        }
+
+        .stat-card p {
+            color: #718096;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .total-color {
+            color: #173b67;
+        }
+
+        .benign-color {
+            color: #159b66;
+        }
+
+        .malignant-color {
+            color: #dc3545;
+        }
+
+        .distribution-card {
+            background: white;
+            padding: 28px;
+            margin-top: 25px;
+            border-radius: 12px;
+            border: 1px solid #e9edf3;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+        }
+
+        .distribution-card h3 {
+            margin-top: 0;
+            color: #173b67;
+        }
+
+        .distribution-bar {
+            display: flex;
+            width: 100%;
+            height: 20px;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #e9edf3;
+            margin-top: 22px;
+        }
+
+        .benign-bar {
+            background: #159b66;
+        }
+
+        .malignant-bar {
+            background: #dc3545;
+        }
+
+        .legend {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 18px;
+            font-size: 14px;
+        }
+
+        .dashboard-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .dashboard-actions a {
+            text-decoration: none;
+            padding: 13px 20px;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .primary-action {
+            background: #173b67;
+            color: white;
+        }
+
+        .secondary-action {
+            background: white;
+            color: #173b67;
+            border: 1px solid #173b67;
+        }
+
+        /* About section */
+
+        .about,
+        .how-it-works {
+            padding: 65px 6%;
+            text-align: center;
+            background: white;
+        }
+
+        .about h2,
+        .how-it-works h2 {
+            color: #173b67;
+            font-size: 28px;
+        }
+
+        .about p {
+            max-width: 800px;
+            margin: 20px auto;
+            line-height: 1.9;
+            color: #64748b;
+        }
+
+        .how-it-works {
+            background: #f5f7fb;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            max-width: 1100px;
+            margin: 35px auto 0;
+        }
+
+        .step {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+        }
+
+        .step h3 {
+            color: #173b67;
+        }
+
+        .step p {
+            color: #718096;
+            line-height: 1.7;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #102f54;
+            color: white;
+        }
+
+        @media(max-width: 768px) {
+            header {
+                flex-direction: column;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 31px;
+            }
+
+            .stats-grid,
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard {
+                padding: 0 16px;
+            }
+        }
+
+/* Footer */
+
+/* FOOTER STYLING */
+
+
+/* BOTTOM INFORMATION SECTION */
+
+section#foot {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    background: #1f2937;
+    color: #ffffff;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 50px;
+    border-top: 4px solid #ff4800;
+    font-family: Arial, sans-serif;
+}
+
+section#foot p {
+    margin: 10px 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #e5e7eb;
+}
+
+section#foot p:first-child {
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+section#foot p:nth-child(2) {
+    color: #ff7043;
+    font-weight: 500;
+}
+
+section#foot p:nth-child(3) {
+    color: #d1d5db;
+    font-size: 13px;
+}
+
+section#foot small {
+    display: block;
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px solid #374151;
+    color: #fca5a5;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    section#foot {
+        padding: 25px 15px;
+    }
+
+    section#foot p {
+        font-size: 13px;
+    }
+
+    section#foot p:first-child {
+        font-size: 15px;
+    }
+}
+
+/* CONTACT SECTION */
+
+.contact-section {
+    padding: 70px 20px;
+    background: #f4f6f9;
+}
+
+.contact-container {
+    max-width: 850px;
+    margin: auto;
+}
+
+/* Heading */
+
+.contact-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.contact-heading span {
+    color: #ff4800;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.contact-heading h2 {
+    color: #1f2937;
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.contact-heading p {
+    color: #6b7280;
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 700px;
+    margin: auto;
+}
+
+/* Contact Details */
+
+.contact-details {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    border-top: 4px solid #ff4800;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+}
+
+.contact-details h3 {
+    color: #1f2937;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.contact-role {
+    color: #ff4800;
+    font-weight: 600;
+    margin: 5px 0;
+}
+
+.contact-organization {
+    color: #6b7280;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* Information */
+
+.contact-information {
+    background: #f9fafb;
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 3px solid #ff4800;
+}
+
+.contact-information p {
+    color: #374151;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 10px 0;
+}
+
+.contact-information strong {
+    color: #1f2937;
+}
+
+.contact-information a {
+    color: #ff4800;
+    text-decoration: none;
+}
+
+.contact-information a:hover {
+    text-decoration: underline;
+}
+
+/* Collaboration */
+
+.contact-collaboration {
+    color: #4b5563;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 25px 0;
+}
+
+/* Disclaimer */
+
+.contact-disclaimer {
+    background: #fff4ef;
+    color: #8a3518;
+    padding: 16px 20px;
+    border-radius: 7px;
+    font-size: 13px;
+    line-height: 1.7;
+    border-left: 3px solid #ff4800;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .contact-section {
+        padding: 45px 15px;
+    }
+
+    .contact-heading h2 {
+        font-size: 27px;
+    }
+
+    .contact-details {
+        padding: 25px 20px;
+    }
+
+    .contact-information {
+        padding: 15px;
+    }
+}
+
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <header>
+
+        <div class="logo">BreastCare Analytics</div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="#about">About</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#contact">Contact</a>
+            <a href="{% url 'history' %}">Patient History</a>
+            <a href="{% url 'projects' %}">Projects</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Hero Section -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>Breast Cancer Predictive Analytics System</h1>
+
+            <p>
+                An academic machine-learning application designed to
+                analyse breast tumour measurements and generate
+                predictive classification insights.
+            </p>
+
+            <a href="{% url 'predict' %}" class="btn">
+                Start New Prediction
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- Analytics Dashboard -->
+
+    <section class="dashboard">
+
+        <div class="dashboard-heading">
+
+            <h2>Analytics Overview</h2>
+
+            <p>
+                An overview of patient records and machine-learning
+                prediction results stored in the system.
+            </p>
+
+        </div>
+
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+
+                <h3>Total Patient Records</h3>
+
+                <h2 class="total-color">{{ total }}</h2>
+
+                <p>All saved patient assessments</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3>Benign Predictions</h3>
+
+                <h2 class="benign-color">{{ benign }}</h2>
+
+                <p>{{ benign_percentage }}% of total predictions</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3>Malignant Predictions</h3>
+
+                <h2 class="malignant-color">{{ malignant }}</h2>
+
+                <p>{{ malignant_percentage }}% of total predictions</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Prediction Distribution -->
+
+        <div class="distribution-card">
+
+            <h3>Prediction Distribution</h3>
+
+            <p>
+                Comparison of benign and malignant classifications
+                across all saved records.
+            </p>
+
+            <div class="distribution-bar">
+
+                <div class="benign-bar"
+                     style="width: {{ benign_percentage }}%;">
+                </div>
+
+                <div class="malignant-bar"
+                     style="width: {{ malignant_percentage }}%;">
+                </div>
+
+            </div>
+
+            <div class="legend">
+
+                <span class="benign-color">
+                    ● Benign — {{ benign_percentage }}%
+                </span>
+
+                <span class="malignant-color">
+                    ● Malignant — {{ malignant_percentage }}%
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- Dashboard Actions -->
+
+        <div class="dashboard-actions">
+
+            <a href="{% url 'predict' %}" class="primary-action">
+                + New Patient Prediction
+            </a>
+
+            <a href="{% url 'history' %}" class="secondary-action">
+                View Patient History
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- About Section -->
+
+    <section class="about" id="about">
+
+        <h2>About Our System</h2>
+
+        <p>
+            Our system uses data analysis and machine-learning
+            techniques to classify breast tumour measurements as
+            benign or malignant. It is designed as an academic
+            prototype to demonstrate predictive analytics in healthcare.
+        </p>
+
+    </section>
+
+
+    <!-- How It Works -->
+
+    <section class="how-it-works" id="how-it-works">
+
+        <h2>How It Works</h2>
+
+        <div class="steps">
+
+            <div class="step">
+                <h3>01. Enter Data</h3>
+                <p>
+                    Provide patient information and the required
+                    tumour measurements.
+                </p>
+            </div>
+
+            <div class="step">
+                <h3>02. Analyse Data</h3>
+                <p>
+                    The machine-learning model processes the
+                    submitted measurements.
+                </p>
+            </div>
+
+            <div class="step">
+                <h3>03. View Results</h3>
+                <p>
+                    View the generated classification and save
+                    the assessment in patient history.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+    <!-- contact -->
+
+
+<section class="contact-section" id="contact">
+
+    <div class="contact-container">
+
+        <div class="contact-heading">
+            <span>GET IN TOUCH</span>
+            <h2>Contact</h2>
+            <p>
+                For inquiries regarding BreastCare Analytics,
+                research methodology, predictive modeling,
+                technical collaboration or software evaluation,
+                please contact:
+            </p>
+        </div>
+
+        <div class="contact-details">
+
+            <h3>Jamiu Alimi, MBA</h3>
+
+            <p class="contact-role">
+                Researcher &amp; Project Developer
+            </p>
+
+            <p class="contact-organization">
+                JA Health Analytics &amp; AI Research
+            </p>
+
+            <div class="contact-information">
+                <p><strong>Project:</strong> BreastCare Analytics</p>
+                <p><strong>Email:</strong>
+                    <a href="mailto:jamiu.alimi@gmail.com">
+                        jamiu.alimi@gmail.com
+                    </a>
+                </p>
+                <p><strong>Location:</strong> Indianapolis, Indiana, USA</p>
+            </div>
+
+            <p class="contact-collaboration">
+                We welcome research collaboration, academic partnerships,
+                independent model evaluation and technical feedback.
+            </p>
+
+            <div class="contact-disclaimer">
+                BreastCare Analytics is an independent healthcare
+                research project intended for research and educational
+                purposes only.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+    <!-- Footer -->
+
+    <section id="foot">
+
+    <p>
+        &copy; {% now "Y" %} 
+        JA Health Analytics &amp; AI Research
+    </p>
+
+    <p>
+        Developed by Jamiu Alimi |
+        Powered by Python &amp; Django
+    </p>
+
+    <p>
+        Breast Cancer Predictive Analytics |
+        Based on Published Research (2024)
+    </p>
+
+    <small>
+        Research and educational purposes only.
+        Predictions are not medical diagnoses.
+    </small>
+
+    </section>
+
+</body>
+</html>

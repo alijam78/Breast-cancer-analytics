@@ -1,0 +1,605 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f8fc;
+    color: #26364b;
+}
+
+/* Navigation */
+
+header {
+    background-color: #ffffff;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #1261a0;
+}
+
+nav a {
+    text-decoration: none;
+    color: #26364b;
+    margin-left: 25px;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #1676c5;
+}
+
+/* Hero section */
+
+.hero {
+    min-height: 430px;
+    background: linear-gradient(120deg, #e5f2ff, #ffffff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 8%;
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    /* color: white; */
+    margin-bottom: 22px;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+    color: #56677b;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #1261a0;
+    color: white;
+    padding: 15px 32px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background-color: #0b4779;
+}
+
+/* About section */
+
+
+/* ABOUT SECTION */
+
+.about {
+    background: #ffffff;
+    padding: 100px 10%;
+    text-align: center;
+}
+
+.about h2 {
+    font-size: 34px;
+    font-weight: 700;
+    color: #123b63;
+    margin-bottom: 25px;
+    letter-spacing: -0.8px;
+}
+
+.about p {
+    max-width: 850px;
+    margin: auto;
+    font-size: 17px;
+    line-height: 2;
+    color: #64748b;
+}
+
+/* HOW IT WORKS SECTION */
+
+.how-it-works {
+    background: #f1f6fc;
+    padding: 100px 8%;
+    text-align: center;
+}
+
+.how-it-works h2 {
+    font-size: 34px;
+    color: #123b63;
+    margin-bottom: 15px;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1150px;
+    margin: 55px auto 0;
+}
+
+.step {
+    background: #ffffff;
+    padding: 45px 30px;
+    border-radius: 14px;
+    border: 1px solid #e4edf7;
+    box-shadow: 0 8px 30px rgba(18, 59, 99, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.step:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(18, 59, 99, 0.12);
+}
+
+.step h3 {
+    color: #1261a0;
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+.step p {
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* FOOTER */
+
+footer {
+    background: #102f4f;
+    color: #dbeafe;
+    text-align: center;
+    padding: 30px 15px;
+    font-size: 14px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .about,
+    .how-it-works {
+        padding: 70px 7%;
+    }
+
+    .about h2,
+    .how-it-works h2 {
+        font-size: 27px;
+    }
+
+    .steps {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .step {
+        padding: 35px 25px;
+    }
+}
+
+/* BREAST CANCER PREDICTION FORM */
+
+.prediction-container {
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
+}
+
+.prediction-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.prediction-heading h1 {
+    color: #123b65;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.prediction-heading p {
+    color: #68788a;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 9px;
+    color: #23415f;
+    font-weight: 600;
+}
+
+.form-group input {
+    padding: 14px;
+    border: 1px solid #d6e0e9;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #1686c9;
+    box-shadow: 0 0 0 3px rgba(22, 134, 201, 0.1);
+}
+
+.form-group select {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #333333;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    margin-bottom: 40px;
+}
+.hr{
+    margin-bottom: 20px;
+}
+
+.form-group select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.form-group select option {
+    padding: 10px;
+    background-color: #ffffff;
+    color: #333333;
+}
+
+
+.predict-btn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin-top: 30px;
+    background: #087fbd;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.predict-btn:hover {
+    background: #075f91;
+}
+
+.disclaimer {
+    text-align: center;
+    color: #7a8794;
+    font-size: 13px;
+    margin-top: 25px;
+    line-height: 1.6;
+}
+
+@media (max-width: 650px) {
+    .prediction-container {
+        margin: 25px 15px;
+        padding: 25px 18px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .prediction-heading h1 {
+        font-size: 24px;
+    }
+}
+
+/* Prediction Result Styling */
+.result-box {
+    background: #e8f5e9;
+    border-left: 5px solid #2e7d32;
+    padding: 20px;
+    margin: 20px auto;
+    border-radius: 8px;
+}
+
+.result-box h2 {
+    color: #1b5e20;
+    margin-bottom: 10px;
+}
+
+.result-box h3 {
+    color: #2e7d32;
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.result-box p {
+    color: #444;
+    line-height: 1.6;
+}
+
+.error-box {
+    background: #ffebee;
+    border-left: 5px solid #c62828;
+    color: #b71c1c;
+    padding: 15px;
+    margin: 20px auto;
+    border-radius: 8px;
+}
+
+
+/* Professional Prediction Results */
+
+.result-card {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.result-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: #e8f1ff;
+    color: #1769aa;
+    font-size: 38px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.result-card h2 {
+    color: #173b63;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.result-description {
+    color: #64748b;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.prediction-status {
+    padding: 25px;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+.prediction-status span {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.prediction-status h3 {
+    font-size: 32px;
+    margin-top: 8px;
+}
+
+.prediction-status.benign {
+    background: #e8f7ef;
+    color: #187a45;
+    border: 1px solid #b8e5ca;
+}
+
+.prediction-status.malignant {
+    background: #fff0f0;
+    color: #c62828;
+    border: 1px solid #f2c2c2;
+}
+
+.result-disclaimer {
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.7;
+    margin: 20px 0;
+}
+
+.try-again-btn {
+    display: inline-block;
+    background: #1769aa;
+    color: #ffffff;
+    padding: 13px 25px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.3s ease;
+}
+
+.try-again-btn:hover {
+    background: #104c80;
+}
+
+
+/* =================================
+   PREDICTION HISTORY PAGE
+================================= */
+
+.history-container {
+    max-width: 1050px;
+    margin: 60px auto;
+    padding: 30px;
+}
+
+.history-header {
+    margin-bottom: 30px;
+}
+
+.history-header h1 {
+    color: #173b63;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.history-header p {
+    color: #64748b;
+    font-size: 15px;
+}
+
+.history-summary {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+    border-left: 5px solid #1769aa;
+}
+
+.history-summary h2 {
+    color: #1769aa;
+    font-size: 35px;
+}
+
+.history-summary p {
+    color: #64748b;
+    margin-top: 5px;
+}
+
+.history-table-container {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow-x: auto;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+    margin-bottom: 30px;
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.history-table th {
+    background: #f0f5fa;
+    color: #173b63;
+    padding: 18px;
+    font-size: 14px;
+}
+
+.history-table td {
+    padding: 18px;
+    border-bottom: 1px solid #edf0f4;
+    color: #475569;
+    font-size: 14px;
+}
+
+.history-table tr:hover {
+    background: #f8fbff;
+}
+
+.history-benign {
+    background: #e8f7ef;
+    color: #187a45;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.history-malignant {
+    background: #fff0f0;
+    color: #c62828;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .history-container {
+        padding: 15px;
+        margin: 30px auto;
+    }
+
+    .history-header h1 {
+        font-size: 25px;
+    }
+
+    .history-table th,
+    .history-table td {
+        padding: 12px;
+        font-size: 12px;
+    }
+}
+
+/* Clear History Button */
+
+.clear-history-btn {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: background 0.3s ease;
+}
+
+.clear-history-btn:hover {
+    background: #b02a37;
+}
+/* INPUT VALIDATION ERROR */
+.error-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 18px;
+    background: #fff3f3;
+    border: 1px solid #f2b8b8;
+    border-left: 5px solid #dc3545;
+    border-radius: 8px;
+    color: #842029;
+}
+
+.error-icon {
+    font-size: 23px;
+    color: #dc3545;
+}
+
+.error-box strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 15px;
+}
+
+.error-box p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
